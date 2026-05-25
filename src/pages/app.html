@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pet Planet — App</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/app.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════
+     NAVBAR
+══════════════════════════════ -->
+<nav class="app-nav">
+  <a class="nav-brand" onclick="navigate('login')">
+    <div class="nav-logo">🐾</div>
+    <span class="nav-brand-name">Pet Planet</span>
+  </a>
+  <div class="nav-search">
+    <span class="si">🔍</span>
+    <input type="text" placeholder="O que manda meu patrão...?">
+  </div>
+  <div class="nav-btns" id="nav-btns">
+    <button class="btn btn-ghost" onclick="navigate('cadastro')">Cadastre-se</button>
+    <button class="btn btn-white" onclick="navigate('login')">Login</button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════
+     PAGE: LOGIN
+══════════════════════════════ -->
+<div class="page active" id="page-login">
+  <div class="auth-layout">
+    <div class="auth-panel-left">
+      <div class="auth-mascot">🐱</div>
+      <div class="auth-tagline">Bem-vindo de<br><span>volta!</span> 🚀</div>
+      <p>Seu pet sente sua falta.<br>Entre e cuide dele de outro mundo.</p>
+    </div>
+    <div class="auth-panel-right">
+      <div class="auth-card fade-in">
+        <h2>Login</h2>
+        <p class="sub">Acesse sua conta Pet Planet</p>
+
+        <div class="form-group" id="fg-email-login">
+          <label>Usuário ou e-mail</label>
+          <input type="email" id="login-email" placeholder="voce@email.com">
+          <span class="err-msg">E-mail inválido.</span>
+        </div>
+        <div class="form-group" id="fg-pass-login">
+          <label>Senha</label>
+          <input type="password" id="login-pass" placeholder="••••••••">
+          <span class="err-msg">Senha obrigatória.</span>
+        </div>
+
+        <div style="text-align:right;margin-bottom:1.25rem;">
+          <a class="auth-link" onclick="navigate('esqueci')" style="font-size:.85rem;">Esqueceu a senha?</a>
+        </div>
+
+        <button class="btn btn-primary btn-block btn-lg" onclick="doLogin()">Entrar</button>
+
+        <div class="auth-footer">
+          Não tem uma conta? <a class="auth-link" onclick="navigate('cadastro')">Clique aqui para criar uma conta</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE: CADASTRO (multi-step)
+══════════════════════════════ -->
+<div class="page" id="page-cadastro">
+  <div class="auth-layout">
+    <div class="auth-panel-left">
+      <div class="auth-mascot">🐶</div>
+      <div class="auth-tagline">Crie sua<br><span>conta!</span> ✨</div>
+      <p>Junte-se a milhares de tutores<br>que confiam na Pet Planet.</p>
+    </div>
+    <div class="auth-panel-right">
+      <div class="auth-card fade-in">
+        <h2>Cadastre-se</h2>
+        <p class="sub">É rápido, fácil e gratuito!</p>
+
+        <!-- steps indicator -->
+        <div class="steps-row" id="steps-indicator">
+          <div class="step"><div class="step-num active" id="s1">1</div><span class="step-label active">Conta</span></div>
+          <div class="step-sep" id="sep1"></div>
+          <div class="step"><div class="step-num" id="s2">2</div><span class="step-label" id="sl2">Pessoal</span></div>
+          <div class="step-sep" id="sep2"></div>
+          <div class="step"><div class="step-num" id="s3">3</div><span class="step-label" id="sl3">Pet</span></div>
+        </div>
+
+        <!-- Step 1 -->
+        <div id="cad-step1">
+          <div class="form-group" id="fg-cu">
+            <label>Usuário</label>
+            <input type="text" id="cad-user" placeholder="meu_usuario">
+            <span class="err-msg">Usuário obrigatório.</span>
+          </div>
+          <div class="form-group" id="fg-ce">
+            <label>E-mail</label>
+            <input type="email" id="cad-email" placeholder="voce@email.com">
+            <span class="err-msg">E-mail inválido.</span>
+          </div>
+          <div class="form-group" id="fg-cs">
+            <label>Senha</label>
+            <input type="password" id="cad-senha" placeholder="••••••••" oninput="checkStrength(this.value)">
+            <div class="strength-bar"><div class="strength-fill" id="strength-fill" style="width:0%"></div></div>
+            <span class="hint" id="strength-label">Digite uma senha forte</span>
+            <span class="err-msg">Senha obrigatória.</span>
+          </div>
+          <button class="btn btn-primary btn-block" onclick="cadNext(1)">Próximo →</button>
+        </div>
+
+        <!-- Step 2 -->
+        <div id="cad-step2" style="display:none;">
+          <div class="form-row">
+            <div class="form-group" id="fg-cnome">
+              <label>Nome</label>
+              <input type="text" id="cad-nome" placeholder="João">
+              <span class="err-msg">Campo obrigatório.</span>
+            </div>
+            <div class="form-group" id="fg-csobr">
+              <label>Sobrenome</label>
+              <input type="text" id="cad-sobr" placeholder="Silva">
+              <span class="err-msg">Campo obrigatório.</span>
+            </div>
+          </div>
+          <div class="form-group" id="fg-ctel">
+            <label>Telefone</label>
+            <input type="tel" id="cad-tel" placeholder="(00) 00000-0000" oninput="maskPhone(this)">
+            <span class="err-msg">Telefone obrigatório.</span>
+          </div>
+          <div class="form-group">
+            <label>CEP</label>
+            <input type="text" placeholder="00000-000">
+            <span class="hint">Usado para calcular frete e entrega</span>
+          </div>
+          <div style="display:flex;gap:.75rem;">
+            <button class="btn btn-ghost" style="border-color:var(--p200);color:var(--p700);flex:1;" onclick="cadBack(2)">← Voltar</button>
+            <button class="btn btn-primary" style="flex:2;" onclick="cadNext(2)">Próximo →</button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div id="cad-step3" style="display:none;">
+          <div class="form-group">
+            <label>Nome do seu pet</label>
+            <input type="text" placeholder="Rex, Luna, Thor...">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Espécie</label>
+              <select class="styled" style="width:100%;">
+                <option>🐶 Cachorro</option>
+                <option>🐱 Gato</option>
+                <option>🐰 Coelho</option>
+                <option>🐦 Pássaro</option>
+                <option>Outro</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Raça</label>
+              <input type="text" placeholder="Golden, SRD...">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Plano desejado</label>
+            <select class="styled" style="width:100%;">
+              <option>🐕 Plano Chihuahua (básico)</option>
+              <option selected>🐩 Plano Hottviller (popular)</option>
+              <option>🦁 Plano Golden (premium)</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:.75rem;">
+            <button class="btn btn-ghost" style="border-color:var(--p200);color:var(--p700);flex:1;" onclick="cadBack(3)">← Voltar</button>
+            <button class="btn btn-primary" style="flex:2;" onclick="doCadastro()">Criar conta 🎉</button>
+          </div>
+        </div>
+
+        <div class="auth-footer">
+          Já possui uma conta? <a class="auth-link" onclick="navigate('login')">Clique aqui para fazer Login</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE: ESQUECI A SENHA
+══════════════════════════════ -->
+<div class="page" id="page-esqueci">
+  <div class="auth-layout">
+    <div class="auth-panel-left">
+      <div class="auth-mascot">🔑</div>
+      <div class="auth-tagline">Esqueceu<br><span>a senha?</span></div>
+      <p>Não se preocupe!<br>Vamos te ajudar a recuperar o acesso.</p>
+    </div>
+    <div class="auth-panel-right">
+      <div class="auth-card fade-in">
+        <h2>Recuperar senha</h2>
+        <p class="sub">Informe seu e-mail para receber o link de redefinição</p>
+        <div class="form-group">
+          <label>E-mail cadastrado</label>
+          <input type="email" placeholder="voce@email.com">
+        </div>
+        <button class="btn btn-primary btn-block btn-lg" onclick="showToast('📧 Link enviado para seu e-mail!','success')">Enviar link</button>
+        <div class="auth-footer">
+          Lembrou a senha? <a class="auth-link" onclick="navigate('login')">Voltar ao login</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE: DASHBOARD (usuário logado)
+══════════════════════════════ -->
+<div class="page" id="page-dashboard">
+  <div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-profile">
+        <div class="avatar-lg" id="sb-avatar">DS</div>
+        <div class="name" id="sb-name">Daniel Alonso</div>
+        <div class="email" id="sb-email">daniel@email.com</div>
+        <span class="plan-badge">⭐ Plano Hottviller</span>
+      </div>
+
+      <div class="nav-item active" onclick="showSection('inicio')" id="ni-inicio">
+        <span class="ni">🏠</span> Início
+      </div>
+      <div class="nav-item" onclick="showSection('pedidos')" id="ni-pedidos">
+        <span class="ni">📦</span> Meus Pedidos
+      </div>
+      <div class="nav-item" onclick="showSection('plano')" id="ni-plano">
+        <span class="ni">⭐</span> Meu Plano
+      </div>
+      <div class="nav-item" onclick="showSection('notificacoes')" id="ni-notificacoes">
+        <span class="ni">🔔</span> Notificações
+      </div>
+
+      <div class="sidebar-divider"></div>
+
+      <div class="nav-item" onclick="showSection('perfil')" id="ni-perfil">
+        <span class="ni">👤</span> Meu Perfil
+      </div>
+      <div class="nav-item" onclick="showSection('config')" id="ni-config">
+        <span class="ni">⚙️</span> Configurações
+      </div>
+
+      <div style="margin-top:auto;padding-top:1rem;">
+        <button class="btn btn-danger btn-block" onclick="doLogout()">Sair da conta</button>
+        <a href="/index.html" class="btn" style="width:100%;margin-top:.5rem;color:var(--muted);font-size:.8rem;text-decoration:none;display:block;text-align:center;">← Voltar à loja</a>
+        <a href="/src/pages/support.html" class="btn" style="width:100%;margin-top:.3rem;color:var(--muted);font-size:.8rem;text-decoration:none;display:block;text-align:center;">🆘 Suporte</a>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="dash-content">
+
+      <!-- ── INÍCIO ── -->
+      <div class="dash-section active" id="ds-inicio">
+        <div class="page-header fade-in">
+          <h2>Olá, <span id="greet-name">Daniel</span>! 🐾</h2>
+          <p>Confira um resumo da sua conta</p>
+        </div>
+
+        <div class="stats-grid fade-in">
+          <div class="stat-card">
+            <div class="label">Pedidos</div>
+            <div class="value">12</div>
+            <div class="delta">+2 este mês</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Economia</div>
+            <div class="value">R$87</div>
+            <div class="delta">no plano Hottviller</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Brindes</div>
+            <div class="value">3</div>
+            <div class="delta">recebidos</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Pets</div>
+            <div class="value">1</div>
+            <div class="delta">Buddy 🐶</div>
+          </div>
+        </div>
+
+        <div class="card fade-in">
+          <div class="card-title">Pedidos recentes</div>
+          <div class="order-row">
+            <div class="order-icon">🦴</div>
+            <div class="order-info"><div class="on">Ração Golden Premium 15kg</div><div class="od">Pedido #4821 · 28 abr 2026</div></div>
+            <span class="order-status status-delivered">Entregue</span>
+            <div class="order-price">R$189,90</div>
+          </div>
+          <div class="order-row">
+            <div class="order-icon">🎾</div>
+            <div class="order-info"><div class="on">Kit Brinquedos Interativos</div><div class="od">Pedido #4756 · 14 abr 2026</div></div>
+            <span class="order-status status-transit">A caminho</span>
+            <div class="order-price">R$54,90</div>
+          </div>
+          <div class="order-row">
+            <div class="order-icon">🧴</div>
+            <div class="order-info"><div class="on">Shampoo Pet Neutro 500ml</div><div class="od">Pedido #4691 · 03 abr 2026</div></div>
+            <span class="order-status status-delivered">Entregue</span>
+            <div class="order-price">R$29,90</div>
+          </div>
+        </div>
+
+        <div class="card fade-in">
+          <div class="card-title">Notificações recentes</div>
+          <div class="notif-row unread">
+            <div class="notif-icon">📦</div>
+            <div class="notif-body"><div class="nt">Seu pedido está a caminho!</div><div class="nd">Kit Brinquedos saiu para entrega. Previsão: hoje.</div></div>
+            <div class="notif-dot"></div>
+          </div>
+          <div class="notif-row">
+            <div class="notif-icon">⭐</div>
+            <div class="notif-body"><div class="nt">Brinde do mês disponível</div><div class="nd">Resgate seu brinde exclusivo de maio até dia 31.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PEDIDOS ── -->
+      <div class="dash-section" id="ds-pedidos">
+        <div class="page-header fade-in">
+          <h2>Meus Pedidos</h2>
+          <p>Acompanhe todos os seus pedidos</p>
+        </div>
+        <div class="card fade-in">
+          <div class="order-row">
+            <div class="order-icon">🦴</div>
+            <div class="order-info"><div class="on">Ração Golden Premium 15kg</div><div class="od">Pedido #4821 · 28 abr 2026 · Frete grátis</div></div>
+            <span class="order-status status-delivered">Entregue</span>
+            <div class="order-price">R$189,90</div>
+          </div>
+          <div class="order-row">
+            <div class="order-icon">🎾</div>
+            <div class="order-info"><div class="on">Kit Brinquedos Interativos</div><div class="od">Pedido #4756 · 14 abr 2026 · Frete grátis</div></div>
+            <span class="order-status status-transit">A caminho</span>
+            <div class="order-price">R$54,90</div>
+          </div>
+          <div class="order-row">
+            <div class="order-icon">🧴</div>
+            <div class="order-info"><div class="on">Shampoo Pet Neutro 500ml</div><div class="od">Pedido #4691 · 03 abr 2026</div></div>
+            <span class="order-status status-delivered">Entregue</span>
+            <div class="order-price">R$29,90</div>
+          </div>
+          <div class="order-row">
+            <div class="order-icon">💊</div>
+            <div class="order-info"><div class="on">Vermífugo Drontal Plus</div><div class="od">Pedido #4610 · 20 mar 2026</div></div>
+            <span class="order-status status-delivered">Entregue</span>
+            <div class="order-price">R$38,50</div>
+          </div>
+          <div class="order-row">
+            <div class="order-icon">🛁</div>
+            <div class="order-info"><div class="on">Banheira Dobrável Pet</div><div class="od">Pedido #4540 · 05 mar 2026</div></div>
+            <span class="order-status status-delivered">Entregue</span>
+            <div class="order-price">R$119,00</div>
+          </div>
+          <div class="order-row">
+            <div class="order-icon">🦮</div>
+            <div class="order-info"><div class="on">Coleira Peitoral Ajustável M</div><div class="od">Pedido #4488 · 18 fev 2026</div></div>
+            <span class="order-status status-delivered">Entregue</span>
+            <div class="order-price">R$67,90</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PLANO ── -->
+      <div class="dash-section" id="ds-plano">
+        <div class="page-header fade-in">
+          <h2>Meu Plano</h2>
+          <p>Gerencie sua assinatura</p>
+        </div>
+        <div class="card fade-in">
+          <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1.5px solid var(--p100);">
+            <div style="font-size:2.5rem;">🐩</div>
+            <div>
+              <div style="font-family:'Fredoka One',cursive;font-size:1.4rem;color:var(--p700);">Plano Hottviller</div>
+              <div style="font-size:.85rem;color:var(--muted);">Renovação automática · Próxima cobrança: 01 jun 2026</div>
+            </div>
+            <span class="plan-badge" style="margin-left:auto;">ATIVO</span>
+          </div>
+          <div class="plan-row">
+            <div class="plan-mini">
+              <h4>🐕 Chihuahua</h4>
+              <ul>
+                <li>Descontos exclusivos</li>
+                <li>Entrega automática</li>
+                <li>Frete grátis</li>
+                <li>Brindes mensais</li>
+              </ul>
+              <button class="btn btn-ghost" style="border-color:var(--p200);color:var(--p600);width:100%;margin-top:1rem;" onclick="showToast('Alteração de plano solicitada!','success')">Fazer downgrade</button>
+            </div>
+            <div class="plan-mini current">
+              <div class="current-tag">Seu plano atual</div>
+              <h4>🐩 Hottviller</h4>
+              <ul>
+                <li>Tudo do Chihuahua</li>
+                <li>Economia mensal</li>
+                <li>Personalização</li>
+                <li>Veterinário 24/7</li>
+              </ul>
+              <button class="btn btn-danger" style="width:100%;margin-top:1rem;" onclick="showToast('Cancelamento solicitado.','error')">Cancelar plano</button>
+            </div>
+            <div class="plan-mini">
+              <h4>🦁 Golden</h4>
+              <ul>
+                <li>Tudo do Hottviller</li>
+                <li>Promoções VIP</li>
+                <li>Suporte dedicado</li>
+                <li>Acesso antecipado</li>
+              </ul>
+              <button class="btn btn-primary" style="width:100%;margin-top:1rem;" onclick="showToast('Upgrade solicitado! Em breve ativo.','success')">Fazer upgrade</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── NOTIFICAÇÕES ── -->
+      <div class="dash-section" id="ds-notificacoes">
+        <div class="page-header fade-in" style="display:flex;justify-content:space-between;align-items:flex-start;">
+          <div><h2>Notificações</h2><p>Suas atualizações mais recentes</p></div>
+          <button class="btn btn-ghost" style="border-color:var(--p200);color:var(--p600);font-size:.8rem;" onclick="showToast('Todas marcadas como lidas!','success')">Marcar todas como lidas</button>
+        </div>
+        <div class="fade-in">
+          <div class="notif-row unread">
+            <div class="notif-icon">📦</div>
+            <div class="notif-body"><div class="nt">Seu pedido está a caminho!</div><div class="nd">Kit Brinquedos Interativos saiu para entrega. Previsão: hoje, entre 14h–18h.</div></div>
+            <div class="notif-dot"></div>
+          </div>
+          <div class="notif-row unread">
+            <div class="notif-icon">⭐</div>
+            <div class="notif-body"><div class="nt">Brinde de maio disponível</div><div class="nd">Seu brinde exclusivo deste mês está disponível para resgate até 31/05.</div></div>
+            <div class="notif-dot"></div>
+          </div>
+          <div class="notif-row">
+            <div class="notif-icon">🏷️</div>
+            <div class="notif-body"><div class="nt">Promoção antecipada</div><div class="nd">Acesso antecipado ao nosso mega sale de inverno. Use o cupom HOTTVIP25.</div></div>
+          </div>
+          <div class="notif-row">
+            <div class="notif-icon">✅</div>
+            <div class="notif-body"><div class="nt">Pedido #4821 entregue</div><div class="nd">Ração Golden Premium foi entregue com sucesso em 28/04/2026.</div></div>
+          </div>
+          <div class="notif-row">
+            <div class="notif-icon">💳</div>
+            <div class="notif-body"><div class="nt">Plano renovado</div><div class="nd">Sua assinatura Hottviller foi renovada com sucesso em 01/04/2026.</div></div>
+          </div>
+          <div class="notif-row">
+            <div class="notif-icon">🩺</div>
+            <div class="notif-body"><div class="nt">Consulta veterinária disponível</div><div class="nd">Você tem uma consulta gratuita disponível este mês. Agende agora!</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PERFIL ── -->
+      <div class="dash-section" id="ds-perfil">
+        <div class="page-header fade-in">
+          <h2>Meu Perfil</h2>
+          <p>Gerencie suas informações pessoais e preferências</p>
+        </div>
+
+        <!-- INFORMAÇÕES PESSOAIS -->
+        <div class="card fade-in">
+          <div class="card-title">👤 Informações Pessoais</div>
+          <div class="profile-avatar-row">
+            <div class="avatar-xl" id="profile-avatar">DA</div>
+            <div class="avatar-actions">
+              <button class="btn btn-ghost" style="border-color:var(--p200);color:var(--p600);">📷 Trocar foto</button>
+              <button class="btn btn-danger">🗑️ Remover</button>
+              <div style="font-size:.78rem;color:var(--muted);margin-top:.4rem;">JPG, PNG até 5MB</div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nome</label>
+              <input type="text" id="pf-nome" value="Daniel">
+            </div>
+            <div class="form-group">
+              <label>Sobrenome</label>
+              <input type="text" id="pf-sobr" value="Alonso">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Usuário</label>
+            <input type="text" value="daniel_alonso" readonly style="background:var(--p50);cursor:not-allowed;">
+          </div>
+          <div class="form-group">
+            <label>Data de Nascimento</label>
+            <input type="date" value="1990-05-15">
+          </div>
+          <div class="form-group">
+            <label>CPF</label>
+            <input type="text" value="123.456.789-00" readonly style="background:var(--p50);cursor:not-allowed;">
+          </div>
+          <div style="display:flex;gap:.75rem;margin-top:1rem;">
+            <button class="btn btn-primary btn-lg" onclick="saveProfile()">Salvar alterações</button>
+            <button class="btn btn-ghost" style="border-color:var(--p200);color:var(--muted);">Cancelar</button>
+          </div>
+        </div>
+
+        <!-- ENDEREÇO -->
+        <div class="card fade-in">
+          <div class="card-title">📍 Endereço Principal</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>CEP</label>
+              <input type="text" value="44001-000">
+            </div>
+            <div class="form-group">
+              <label>Rua</label>
+              <input type="text" value="Avenida Principal, 123">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Complemento</label>
+              <input type="text" value="Apto 405" placeholder="Opcional">
+            </div>
+            <div class="form-group">
+              <label>Bairro</label>
+              <input type="text" value="Centro">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Cidade</label>
+              <input type="text" value="Salvador">
+            </div>
+            <div class="form-group">
+              <label>Estado</label>
+              <input type="text" value="BA">
+            </div>
+          </div>
+          <div style="display:flex;gap:.75rem;margin-top:1rem;">
+            <button class="btn btn-primary btn-lg" onclick="showToast('✅ Endereço atualizado!','success')">Salvar endereço</button>
+            <button class="btn btn-ghost" style="border-color:var(--p200);color:var(--muted);">Cancelar</button>
+          </div>
+        </div>
+
+        <!-- CONTATO -->
+        <div class="card fade-in">
+          <div class="card-title">📞 Informações de Contato</div>
+          <div class="form-group">
+            <label>E-mail Principal</label>
+            <input type="email" id="pf-email" value="daniel@email.com">
+          </div>
+          <div class="form-group">
+            <label>E-mail Secundário</label>
+            <input type="email" placeholder="outro@email.com">
+          </div>
+          <div class="form-group">
+            <label>Telefone</label>
+            <input type="tel" value="(75) 99999-0000">
+          </div>
+          <div class="form-group">
+            <label>WhatsApp</label>
+            <input type="tel" value="(75) 99999-0000" placeholder="Mesmo do telefone">
+          </div>
+          <div style="display:flex;gap:.75rem;margin-top:1rem;">
+            <button class="btn btn-primary btn-lg" onclick="showToast('✅ Contato atualizado!','success')">Salvar contato</button>
+            <button class="btn btn-ghost" style="border-color:var(--p200);color:var(--muted);">Cancelar</button>
+          </div>
+        </div>
+
+        <!-- SEGURANÇA -->
+        <div class="card fade-in">
+          <div class="card-title">🔐 Segurança</div>
+          <div class="form-group">
+            <label>Senha Atual</label>
+            <input type="password" placeholder="••••••••">
+          </div>
+          <div class="form-group">
+            <label>Nova Senha</label>
+            <input type="password" placeholder="••••••••">
+          </div>
+          <div class="form-group">
+            <label>Confirmar Nova Senha</label>
+            <input type="password" placeholder="••••••••">
+          </div>
+          <div style="font-size:.85rem;color:var(--muted);margin:.5rem 0 1rem;">
+            💡 A senha deve ter pelo menos 8 caracteres, incluindo números e caracteres especiais.
+          </div>
+          <button class="btn btn-primary" onclick="showToast('✅ Senha alterada com sucesso!','success')">Alterar Senha</button>
+        </div>
+
+        <!-- PREFERÊNCIAS -->
+        <div class="card fade-in">
+          <div class="card-title">🔔 Preferências de Notificação</div>
+          <div class="pref-item">
+            <div class="pref-info">
+              <div class="pref-title">Notificações por E-mail</div>
+              <div class="pref-desc">Receba atualizações sobre pedidos e promoções</div>
+            </div>
+            <input type="checkbox" id="pref-email" checked>
+          </div>
+          <div class="pref-item">
+            <div class="pref-info">
+              <div class="pref-title">Notificações por SMS</div>
+              <div class="pref-desc">Receba avisos via mensagem de texto</div>
+            </div>
+            <input type="checkbox" id="pref-sms">
+          </div>
+          <div class="pref-item">
+            <div class="pref-info">
+              <div class="pref-title">Newsletter e Promoções</div>
+              <div class="pref-desc">Conheça as melhores ofertas e lançamentos</div>
+            </div>
+            <input type="checkbox" id="pref-news" checked>
+          </div>
+          <div class="pref-item">
+            <div class="pref-info">
+              <div class="pref-title">Dicas e Conselhos</div>
+              <div class="pref-desc">Receba conteúdo sobre cuidados com pets</div>
+            </div>
+            <input type="checkbox" id="pref-tips" checked>
+          </div>
+          <button class="btn btn-primary" style="margin-top:1rem;" onclick="showToast('✅ Preferências salvas!','success')">Salvar Preferências</button>
+        </div>
+
+        <!-- DADOS PESSOAIS -->
+        <div class="card fade-in">
+          <div class="card-title">📊 Dados Pessoais</div>
+          <div class="data-info">
+            <div class="data-row">
+              <div class="data-label">Conta criada em:</div>
+              <div class="data-value">15 de janeiro de 2025</div>
+            </div>
+            <div class="data-row">
+              <div class="data-label">Último login:</div>
+              <div class="data-value">04 de maio de 2026 · 14:32</div>
+            </div>
+            <div class="data-row">
+              <div class="data-label">Plano ativo:</div>
+              <div class="data-value">⭐ Plano Hottviller</div>
+            </div>
+            <div class="data-row">
+              <div class="data-label">Total gasto:</div>
+              <div class="data-value">R$ 1.245,80</div>
+            </div>
+          </div>
+          <div style="margin-top:1.5rem;padding:1rem;background:var(--p50);border-radius:var(--r-md);font-size:.85rem;color:var(--muted);">
+            <strong>⚠️ Zona de Risco</strong>
+            <div style="margin-top:.5rem;">
+              <button class="btn btn-danger" style="margin-top:.5rem;" onclick="if(confirm('Deseja realmente deletar sua conta? Essa ação é irreversível.')) showToast('❌ Conta deletada permanentemente','danger')">🗑️ Deletar Minha Conta</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CONFIGURAÇÕES ── -->
+      <div class="dash-section" id="ds-config">
+        <div class="page-header fade-in">
+          <h2>Configurações</h2>
+          <p>Personalize sua experiência</p>
+        </div>
+
+        <div class="card fade-in">
+          <div class="card-title">🎨 Aparência</div>
+          <div class="setting-row">
+            <div class="setting-info"><div class="st">Tema</div><div class="sd">Escolha o tema da interface</div></div>
+            <select class="styled">
+              <option>☀️ Tema Claro</option>
+              <option>🌙 Tema Escuro</option>
+              <option>🤖 Automático</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info"><div class="st">Idioma</div><div class="sd">Idioma do sistema</div></div>
+            <select class="styled">
+              <option>🇧🇷 Português</option>
+              <option>🇺🇸 English</option>
+              <option>🇪🇸 Español</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card fade-in">
+          <div class="card-title">🔔 Notificações</div>
+          <div class="setting-row">
+            <div class="setting-info"><div class="st">Notificações por e-mail</div><div class="sd">Receba atualizações de pedidos e promoções</div></div>
+            <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info"><div class="st">Notificações push</div><div class="sd">Alertas em tempo real no navegador</div></div>
+            <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info"><div class="st">WhatsApp</div><div class="sd">Confirmações e atualizações via WhatsApp</div></div>
+            <label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info"><div class="st">Promoções e ofertas</div><div class="sd">Novidades, cupons e lançamentos</div></div>
+            <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+          </div>
+        </div>
+
+        <div class="card fade-in">
+          <div class="card-title">🔐 Privacidade & Conta</div>
+          <div class="setting-row">
+            <div class="setting-info"><div class="st">Autenticação em dois fatores</div><div class="sd">Adicione uma camada extra de segurança</div></div>
+            <label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info"><div class="st">Perfil público</div><div class="sd">Outros usuários podem ver seu perfil</div></div>
+            <label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label>
+          </div>
+          <div style="margin-top:1.5rem;display:flex;gap:.75rem;flex-wrap:wrap;">
+            <button class="btn btn-ghost" style="border-color:var(--p200);color:var(--p600);" onclick="showToast('Dados exportados!','success')">📥 Exportar meus dados</button>
+            <button class="btn btn-danger" onclick="if(confirm('Tem certeza? Esta ação é irreversível.')) showToast('Conta excluída.','error')">🗑️ Excluir conta</button>
+          </div>
+        </div>
+
+        <div class="card fade-in">
+          <div class="card-title">💳 Pagamento</div>
+          <div class="order-row">
+            <div class="order-icon">💳</div>
+            <div class="order-info"><div class="on">Cartão •••• •••• •••• 4521</div><div class="od">Visa · Expira 08/2027</div></div>
+            <span class="order-status status-delivered">Principal</span>
+          </div>
+          <button class="btn btn-ghost" style="border-color:var(--p200);color:var(--p600);margin-top:.75rem;" onclick="showToast('Abrindo formulário de cartão...','success')">+ Adicionar cartão</button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span id="toast-icon">✅</span>
+  <span id="toast-msg">Salvo!</span>
+</div>
+
+<script src="../js/app.js"></script>
+</body>
+</html>

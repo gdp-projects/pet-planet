@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pet Planet — Seu petshop de outro mundo!</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="src/css/styles.css">
+</head>
+<body><!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#">
+    <div class="logo-icon">🐾</div>
+    <span>Pet Planet</span>
+  </a>
+
+  <div class="nav-search">
+    <span class="search-icon">🔍</span>
+    <input type="text" placeholder="O que manda meu patrão...?">
+  </div>
+
+  <div class="nav-actions">
+    <a href="src/pages/plans.html" class="btn btn-outline-white">Planos</a>
+    <a href="src/pages/support.html" class="btn btn-outline-white">Suporte</a>
+    <a href="src/pages/app.html#cadastro" class="btn btn-outline-white">Cadastre-se</a>
+    <a href="src/pages/app.html" class="btn btn-white">Login</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text fade-up">
+    <h1>Pet Planet</h1>
+    <p>Seu petshop de outro mundo! 🚀</p>
+    <a href="src/pages/plans.html" class="btn btn-white btn-lg">Veja nossos planos!</a>
+  </div>
+  <div class="hero-image fade-up delay-2"><img style="width: 400px;" src="src/assets/hero-image.png" alt="Pet Planet"></div>
+</section>
+
+<!-- CATEGORIAS -->
+<section class="categories">
+  <div class="container">
+    <h2 class="section-title fade-up">Tudo o que seu pet precisa</h2>
+    <p class="section-sub fade-up">Em um só lugar! :3</p>
+    <div class="category-grid">
+      <div class="category-card fade-up delay-1">
+        <span class="cat-icon">🦴</span>
+        <span>Rações e Petiscos</span>
+      </div>
+      <div class="category-card fade-up delay-1">
+        <span class="cat-icon">🎾</span>
+        <span>Brinquedos</span>
+      </div>
+      <div class="category-card fade-up delay-2">
+        <span class="cat-icon">🧴</span>
+        <span>Higiene</span>
+      </div>
+      <div class="category-card fade-up delay-2">
+        <span class="cat-icon">💊</span>
+        <span>Farmácia</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHATSAPP BANNER -->
+<section style="background: white; padding: 0 2rem 3rem;">
+  <div class="container">
+    <div class="wa-banner">
+      <div class="wa-icon">💬</div>
+      <p>Compre também pelo nosso Whatsapp!
+        <span>Atendimento rápido e fácil direto no seu celular</span>
+      </p>
+      <button class="btn-wa">Clique aqui!</button>
+    </div>
+  </div>
+</section>
+
+<!-- PLANOS -->
+<section class="plans-section" id="planos">
+  <div class="container">
+    <h2 class="section-title">Planos Animalescos</h2>
+    <p class="section-sub">Escolha o plano perfeito para você e seu pet</p>
+
+    <div class="plans-grid">
+
+      <!-- Chihuahua -->
+      <div class="plan-card chihuahua fade-up delay-1">
+        <span class="plan-emoji">🐕</span>
+        <p class="plan-name">Plano Chihuahua</p>
+        <ul class="plan-features">
+          <li><span class="check">✔</span> Descontos exclusivos</li>
+          <li><span class="check">✔</span> Entrega automática</li>
+          <li><span class="check">✔</span> Frete grátis</li>
+          <li><span class="check">✔</span> Prioridade no atendimento</li>
+          <li><span class="check">✔</span> Brindes para o pet</li>
+          <li class="unavailable"><span class="check">✔</span> <s>Economia mensal</s></li>
+          <li class="unavailable"><span class="check">✔</span> <s>Personalização para seu pet</s></li>
+          <li class="unavailable"><span class="check">✔</span> <s>Promoções antecipadas</s></li>
+          <li class="unavailable"><span class="check">✔</span> <s>Suporte à saúde do seu cachorro</s></li>
+          <li class="unavailable"><span class="check">✔</span> <s>Mais conforto e praticidade</s></li>
+        </ul>
+        <button class="btn-plan-light">Aderir Plano Chihuahua</button>
+      </div>
+
+      <!-- Hottviller -->
+      <div class="plan-card hottviller fade-up delay-2">
+        <div class="plan-badge">⭐ Mais popular</div>
+        <span class="plan-emoji">🐩</span>
+        <p class="plan-name">Plano Hottviller</p>
+        <ul class="plan-features">
+          <li><span class="check">✔</span> Descontos exclusivos</li>
+          <li><span class="check">✔</span> Entrega automática</li>
+          <li><span class="check">✔</span> Frete grátis</li>
+          <li><span class="check">✔</span> Prioridade no atendimento</li>
+          <li><span class="check">✔</span> Brindes para o pet</li>
+          <li><span class="check">✔</span> Economia mensal</li>
+          <li><span class="check">✔</span> Personalização para seu pet</li>
+          <li><span class="check">✔</span> Promoções antecipadas</li>
+          <li><span class="check">✔</span> Suporte à saúde do seu cachorro a qualquer hora</li>
+          <li><span class="check">✔</span> Mais conforto e praticidade</li>
+          <li><span class="check">✔</span> Veterinários online 24/7</li>
+        </ul>
+        <button class="btn-plan-dark">Aderir Plano Hottviller</button>
+      </div>
+
+      <!-- Golden -->
+      <div class="plan-card golden fade-up delay-3">
+        <span class="plan-emoji">🦁</span>
+        <p class="plan-name">Plano Golden</p>
+        <ul class="plan-features">
+          <li><span class="check">✔</span> Descontos exclusivos</li>
+          <li><span class="check">✔</span> Entrega automática</li>
+          <li><span class="check">✔</span> Frete grátis</li>
+          <li><span class="check">✔</span> Prioridade no atendimento</li>
+          <li><span class="check">✔</span> Brindes para o pet</li>
+          <li><span class="check">✔</span> Economia mensal</li>
+          <li><span class="check">✔</span> Personalização para seu pet</li>
+          <li class="unavailable"><span class="check">✔</span> <s>Promoções antecipadas</s></li>
+          <li class="unavailable"><span class="check">✔</span> <s>Suporte à saúde do seu cachorro</s></li>
+          <li class="unavailable"><span class="check">✔</span> <s>Mais conforto e praticidade</s></li>
+        </ul>
+        <button class="btn-plan-dark">Aderir Plano Golden</button>
+      </div>
+
+    </div>
+
+    <div style="text-align: center; margin-top: 2rem;">
+      <a href="src/pages/plans.html" class="btn btn-primary btn-lg">Compare os planos</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section">
+  <div class="container">
+    <h2 class="section-title">Veja mais dos nossos serviços</h2>
+    <p class="section-sub" style="color:rgba(255,255,255,.7);">Tudo que seu bichinho merece</p>
+    <div class="services-grid">
+      <button class="service-chip" id="stores-chip">📍 Lojas Físicas</button>
+      <button class="service-chip">🎓 Guia de Adestramento</button>
+      <button class="service-chip">✂️ Banho e Tosa</button>
+      <button class="service-chip">🩺 Veterinário Online</button>
+      <button class="service-chip">🚚 Entrega Rápida</button>
+    </div>
+  </div>
+</section>
+
+<!-- LOJAS PRÓXIMAS -->
+<section class="stores-section" id="lojas-perto">
+  <div class="container">
+    <div class="stores-panel fade-up">
+      <div class="stores-copy">
+        <p class="stores-eyebrow">📍 Localização em tempo real</p>
+        <h2 class="section-title" style="text-align:left;margin-bottom:.75rem;">Valide lojas próximas da sua área</h2>
+        <p class="stores-text">Com sua permissão, usamos sua localização para verificar pet shops, lojas de ração e serviços veterinários em um raio de 50 km.</p>
+      </div>
+
+      <div class="stores-actions">
+        <div class="stores-state-picker">
+          <label for="state-select" style="display:none">Estado</label>
+          <select id="state-select" aria-label="Escolher estado">
+            <option value="">Carregando estados...</option>
+          </select>
+          <button id="state-search-btn" class="btn btn-primary" type="button">Buscar por estado</button>
+        </div>
+
+        <button class="btn btn-white btn-location" id="location-check-btn" type="button">Usar minha localização</button>
+        <span class="stores-note">A consulta é feita direto no navegador e não guarda seu endereço.</span>
+      </div>
+
+      <div class="stores-result" id="location-result" aria-live="polite">
+        <p class="stores-placeholder">Clique no botão para checar se existem lojas na sua região.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HELP / FAQ -->
+<section class="help-section" id="ajuda">
+  <div class="container">
+    <h2 class="section-title">Como podemos ajudar você?</h2>
+    <p class="section-sub">Encontre respostas rápidas abaixo</p>
+
+    <div class="help-search">
+      <span class="si">🔍</span>
+      <input type="text" placeholder="Procurar dúvidas...">
+    </div>
+
+    <div class="faq-chips">
+      <button class="faq-chip active">Planos</button>
+      <button class="faq-chip">Perfil</button>
+      <button class="faq-chip">Compras</button>
+      <button class="faq-chip">Atendimento</button>
+    </div>
+
+    <div class="faq-grid">
+      <div class="faq-item">
+        <p>Como faço para mudar de plano?</p>
+        <span>Acesse seu perfil, vá em "Assinatura" e escolha o novo plano desejado.</span>
+      </div>
+      <div class="faq-item">
+        <p>Posso cancelar minha assinatura?</p>
+        <span>Sim! Você pode cancelar a qualquer momento sem taxas adicionais.</span>
+      </div>
+      <div class="faq-item">
+        <p>Como funciona o frete grátis?</p>
+        <span>Todos os planos incluem frete grátis em pedidos acima do valor mínimo.</span>
+      </div>
+      <div class="faq-item">
+        <p>O veterinário online atende finais de semana?</p>
+        <span>Sim, o suporte veterinário do Plano Hottviller funciona 24h, 7 dias por semana.</span>
+      </div>
+      <div class="faq-item">
+        <p>Como recebo os brindes?</p>
+        <span>Os brindes são enviados mensalmente junto ao seu primeiro pedido do mês.</span>
+      </div>
+      <div class="faq-item">
+        <p>Posso usar o app no celular?</p>
+        <span>Claro! Também atendemos pelo WhatsApp para facilitar ainda mais suas compras.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>🐾 Pet Planet</h4>
+      <p>Pet Planet Comercial LTDA · CNPJ 01.234.567/0001-89<br>
+         Rua Via Láctea, 123 · Saturno · São Paulo – SP<br>
+         CEP 01040-000</p>
+    </div>
+    <div class="footer-col">
+      <h4>Empresa</h4>
+      <a href="#">Sobre nós</a>
+      <a href="#">Lojas físicas</a>
+      <a href="#">Trabalhe conosco</a>
+      <a href="#">Imprensa</a>
+    </div>
+    <div class="footer-col">
+      <h4>Suporte</h4>
+      <a href="src/pages/support.html">Central de ajuda</a>
+      <a href="src/pages/support.html">Fale conosco</a>
+      <a href="#">Política de privacidade</a>
+      <a href="#">Termos de uso</a>
+    </div>
+    <div class="footer-col">
+      <h4>Planos</h4>
+      <a href="src/pages/plans.html">Plano Chihuahua</a>
+      <a href="src/pages/plans.html">Plano Hottviller</a>
+      <a href="src/pages/plans.html">Plano Golden</a>
+      <a href="src/pages/plans.html">Comparar planos</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>Precisa de ajuda? <a href="#ajuda" style="color:rgba(255,255,255,.8)">Fale conosco</a> &nbsp;|&nbsp; Nos siga também em nossas redes sociais!</p>
+    <div class="social-row">
+      <a href="#" class="social-btn">𝕏</a>
+      <a href="#" class="social-btn">f</a>
+      <a href="#" class="social-btn">📷</a>
+    </div>
+  </div>
+</footer>
+
+<script src="src/js/index.js"></script>
+
+</body>
+</html>

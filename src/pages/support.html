@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pet Planet — Suporte</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/support.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="../../index.html">
+    <div class="nav-logo">🐾</div>
+    <span class="nav-brand-name">Pet Planet</span>
+  </a>
+  <div class="nav-right">
+    <a href="../../index.html" class="btn btn-ghost" style="font-size:.82rem;">← Voltar à loja</a>
+    <a href="./app.html" class="btn btn-white" style="font-size:.82rem;">Minha conta</a>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="../../index.html">Início</a><span>›</span>
+  <strong style="color:var(--p700);">Central de Ajuda</strong>
+</div>
+
+<!-- HERO -->
+<div class="suporte-hero">
+  <div class="hero-tag">🛸 Suporte de outro mundo</div>
+  <h1>Como podemos ajudar você?</h1>
+  <p>Nossa equipe está pronta para cuidar de você tão bem quanto você cuida do seu pet.</p>
+
+  <div class="search-wrap">
+    <input type="text" id="search-input" placeholder="Procurar dúvidas, pedidos, planos..." oninput="filterFaq(this.value)">
+    <button class="search-btn" onclick="filterFaq(document.getElementById('search-input').value)">🔍</button>
+  </div>
+
+  <div class="search-suggestions">
+    <span class="sug-chip" onclick="setSearch('rastrear pedido')">📦 Rastrear pedido</span>
+    <span class="sug-chip" onclick="setSearch('cancelar plano')">❌ Cancelar plano</span>
+    <span class="sug-chip" onclick="setSearch('frete grátis')">🚚 Frete grátis</span>
+    <span class="sug-chip" onclick="setSearch('veterinário')">🩺 Veterinário online</span>
+    <span class="sug-chip" onclick="setSearch('brinde')">🎁 Brindes</span>
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="suporte-body">
+
+  <!-- QUICK ACCESS -->
+  <div class="quick-grid">
+    <div class="quick-card highlight fade-up d1" onclick="scrollToChat()">
+      <span class="qc-icon">💬</span>
+      <div class="qc-title">Chat ao vivo <span class="qc-badge">Online</span></div>
+      <div class="qc-desc">Fale agora com um atendente. Tempo médio: 2 min.</div>
+    </div>
+    <div class="quick-card fade-up d2" onclick="document.getElementById('pedido-num').focus()">
+      <span class="qc-icon">📦</span>
+      <div class="qc-title">Rastrear pedido</div>
+      <div class="qc-desc">Acompanhe onde está sua entrega em tempo real.</div>
+    </div>
+    <div class="quick-card fade-up d3" onclick="showTab('planos')">
+      <span class="qc-icon">⭐</span>
+      <div class="qc-title">Sobre meu plano</div>
+      <div class="qc-desc">Upgrade, downgrade, cancelamento e benefícios.</div>
+    </div>
+    <div class="quick-card fade-up d4" onclick="showTab('devolucoes')">
+      <span class="qc-icon">↩️</span>
+      <div class="qc-title">Trocas e devoluções</div>
+      <div class="qc-desc">Solicite troca ou devolução em até 30 dias.</div>
+    </div>
+  </div>
+
+  <!-- MAIN TWO-COL -->
+  <div class="two-col">
+
+    <!-- LEFT: FAQ + TRACKER -->
+    <div>
+      <!-- FAQ -->
+      <div class="section-head fade-up">
+        <h2>Dúvidas frequentes</h2>
+        <a href="#" onclick="return false;">Ver todas →</a>
+      </div>
+
+      <div class="faq-tabs fade-up">
+        <button class="faq-tab active" onclick="showTab('todos')">Todos</button>
+        <button class="faq-tab" onclick="showTab('planos')">Planos</button>
+        <button class="faq-tab" onclick="showTab('pedidos')">Pedidos</button>
+        <button class="faq-tab" onclick="showTab('devolucoes')">Devoluções</button>
+        <button class="faq-tab" onclick="showTab('pagamentos')">Pagamentos</button>
+        <button class="faq-tab" onclick="showTab('conta')">Conta</button>
+      </div>
+
+      <div class="faq-list fade-up" id="faq-list">
+
+        <div class="faq-item" data-cat="pedidos">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-icon">📦</span>
+            <span style="flex:1;">Como rastrear meu pedido?</span>
+            <div class="faq-arrow">▼</div>
+          </div>
+          <div class="faq-a">
+            Acesse "Minha conta" → "Meus pedidos" e clique no número do pedido para ver o rastreio completo em tempo real. Você também recebe atualizações automáticas por e-mail e WhatsApp (se ativado).
+            <div class="faq-helpful">
+              Isso foi útil? <button class="helpful-btn" onclick="showToast('👍 Obrigado pelo feedback!')">Sim</button><button class="helpful-btn" onclick="showToast('📝 Vamos melhorar essa resposta!')">Não</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-cat="pedidos">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-icon">🚚</span>
+            <span style="flex:1;">Qual é o prazo de entrega?</span>
+            <div class="faq-arrow">▼</div>
+          </div>
+          <div class="faq-a">
+            O prazo varia conforme sua região: capitais entre 1–3 dias úteis, interior entre 3–7 dias úteis. Assinantes do Plano Hottviller e Golden têm prioridade na separação, reduzindo em até 1 dia útil.
+            <div class="faq-helpful">
+              Isso foi útil? <button class="helpful-btn" onclick="showToast('👍 Obrigado!')">Sim</button><button class="helpful-btn">Não</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-cat="planos">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-icon">⭐</span>
+            <span style="flex:1;">Como faço para mudar de plano?</span>
+            <div class="faq-arrow">▼</div>
+          </div>
+          <div class="faq-a">
+            Vá em "Minha conta" → "Meu Plano" e escolha a opção desejada. A mudança entra em vigor no próximo ciclo de cobrança. Upgrades são imediatos, com cobrança proporcional aos dias restantes.
+            <div class="faq-helpful">
+              Isso foi útil? <button class="helpful-btn" onclick="showToast('👍 Obrigado!')">Sim</button><button class="helpful-btn">Não</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-cat="planos">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-icon">❌</span>
+            <span style="flex:1;">Posso cancelar meu plano a qualquer hora?</span>
+            <div class="faq-arrow">▼</div>
+          </div>
+          <div class="faq-a">
+            Sim! Não temos fidelidade. Você cancela a qualquer momento em "Minha conta" → "Meu Plano" → "Cancelar plano". O acesso continua até o fim do período já pago.
+            <div class="faq-helpful">
+              Isso foi útil? <button class="helpful-btn" onclick="showToast('👍 Obrigado!')">Sim</button><button class="helpful-btn">Não</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-cat="devolucoes">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-icon">↩️</span>
+            <span style="flex:1;">Como solicitar uma troca ou devolução?</span>
+            <div class="faq-arrow">▼</div>
+          </div>
+          <div class="faq-a">
+            Você tem até 30 dias após o recebimento para solicitar troca ou devolução. Acesse o pedido em "Meus pedidos", clique em "Solicitar devolução" e siga os passos. O frete de retorno é por nossa conta.
+            <div class="faq-helpful">
+              Isso foi útil? <button class="helpful-btn" onclick="showToast('👍 Obrigado!')">Sim</button><button class="helpful-btn">Não</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-cat="pagamentos">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-icon">💳</span>
+            <span style="flex:1;">Quais formas de pagamento são aceitas?</span>
+            <div class="faq-arrow">▼</div>
+          </div>
+          <div class="faq-a">
+            Aceitamos cartões de crédito e débito (Visa, Mastercard, Elo, Amex), Pix, boleto bancário e carteiras digitais (PayPal, PicPay). Para assinaturas, o débito automático em cartão de crédito é obrigatório.
+            <div class="faq-helpful">
+              Isso foi útil? <button class="helpful-btn" onclick="showToast('👍 Obrigado!')">Sim</button><button class="helpful-btn">Não</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-cat="conta">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-icon">🔑</span>
+            <span style="flex:1;">Esqueci minha senha. O que faço?</span>
+            <div class="faq-arrow">▼</div>
+          </div>
+          <div class="faq-a">
+            Na tela de login, clique em "Esqueceu a senha?" e informe seu e-mail cadastrado. Você receberá um link de redefinição em até 5 minutos. Verifique também a pasta de spam.
+            <div class="faq-helpful">
+              Isso foi útil? <button class="helpful-btn" onclick="showToast('👍 Obrigado!')">Sim</button><button class="helpful-btn">Não</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-cat="planos">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-icon">🩺</span>
+            <span style="flex:1;">Como funciona o veterinário online 24/7?</span>
+            <div class="faq-arrow">▼</div>
+          </div>
+          <div class="faq-a">
+            Exclusivo para o Plano Hottviller. Acesse via chat ou videochamada com veterinários parceiros a qualquer hora do dia. Para emergências graves, leve o pet a uma clínica presencial. Cada assinante tem direito a 2 consultas/mês.
+            <div class="faq-helpful">
+              Isso foi útil? <button class="helpful-btn" onclick="showToast('👍 Obrigado!')">Sim</button><button class="helpful-btn">Não</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-empty" id="faq-empty" style="display:none;text-align:center;padding:2.5rem 1rem;color:var(--muted);">
+          <div style="font-size:2.5rem;margin-bottom:.75rem;">🐾</div>
+          <p style="font-weight:700;color:var(--p700);margin-bottom:.35rem;">Nenhum resultado encontrado</p>
+          <p style="font-size:.85rem;">Tente outra busca ou abra um ticket de suporte.</p>
+        </div>
+      </div>
+
+      <!-- TICKET TRACKER -->
+      <div class="ticket-tracker fade-up" style="margin-top:2.5rem;">
+        <div class="tracker-head">
+          <h3>Rastrear pedido</h3>
+          <span class="ticket-id">#4756 · Em andamento</span>
+        </div>
+        <div style="display:flex;gap:.6rem;margin-bottom:1.4rem;">
+          <input type="text" id="pedido-num" placeholder="Número do pedido (ex: 4821)" style="flex:1;border:1.5px solid var(--p100);border-radius:var(--r-full);padding:.55rem 1rem;font-family:'Nunito',sans-serif;font-size:.85rem;outline:none;transition:border-color .2s;" onfocus="this.style.borderColor='var(--p400)'" onblur="this.style.borderColor='var(--p100)'">
+          <button class="btn btn-primary" style="border-radius:var(--r-full);padding:.55rem 1.2rem;font-size:.85rem;" onclick="showToast('📦 Pedido encontrado!')">Buscar</button>
+        </div>
+        <div class="tracker-steps">
+          <div class="tr-step done">
+            <div class="tr-dot">✓</div>
+            <div class="tr-info">
+              <div class="ti-label">Pedido confirmado</div>
+              <div class="ti-time">14 abr 2026 · 09:32</div>
+            </div>
+          </div>
+          <div class="tr-step done">
+            <div class="tr-dot">✓</div>
+            <div class="tr-info">
+              <div class="ti-label">Pagamento aprovado</div>
+              <div class="ti-time">14 abr 2026 · 09:35</div>
+            </div>
+          </div>
+          <div class="tr-step done">
+            <div class="tr-dot">✓</div>
+            <div class="tr-info">
+              <div class="ti-label">Separado no estoque</div>
+              <div class="ti-time">14 abr 2026 · 14:10</div>
+            </div>
+          </div>
+          <div class="tr-step current">
+            <div class="tr-dot"><div class="tr-dot-inner"></div></div>
+            <div class="tr-info">
+              <div class="ti-label" style="color:var(--p700);">🚚 A caminho — saiu para entrega</div>
+              <div class="ti-time">04 mai 2026 · 07:45 · Previsão: hoje até 18h</div>
+            </div>
+          </div>
+          <div class="tr-step">
+            <div class="tr-dot" style="color:var(--light);font-size:1rem;">○</div>
+            <div class="tr-info">
+              <div class="ti-label">Entregue</div>
+              <div class="ti-time">Aguardando...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: TICKET FORM -->
+    <div>
+      <div class="ticket-card fade-up d2">
+        <h3>Abrir chamado</h3>
+        <p class="tc-sub">Não encontrou o que procurava? Nossa equipe responde em até 4h.</p>
+
+        <div class="form-group">
+          <label>Assunto</label>
+          <select>
+            <option value="">Selecione o assunto...</option>
+            <option>📦 Problema com pedido</option>
+            <option>⭐ Dúvida sobre plano</option>
+            <option>💳 Pagamento</option>
+            <option>↩️ Troca / Devolução</option>
+            <option>🩺 Veterinário online</option>
+            <option>🔑 Acesso à conta</option>
+            <option>🐾 Outro</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Número do pedido (opcional)</label>
+          <input type="text" placeholder="Ex: #4821">
+        </div>
+
+        <div class="form-group">
+          <label>Descrição detalhada</label>
+          <textarea placeholder="Descreva o que aconteceu com o máximo de detalhes possível..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Prioridade</label>
+          <div class="priority-row">
+            <div class="pri-opt low selected" onclick="selectPri(this,'low')">
+              <span class="pri-dot low-dot"></span>Baixa
+            </div>
+            <div class="pri-opt med" onclick="selectPri(this,'med')">
+              <span class="pri-dot med-dot"></span>Média
+            </div>
+            <div class="pri-opt high" onclick="selectPri(this,'high')">
+              <span class="pri-dot high-dot"></span>Alta
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Anexar arquivo (opcional)</label>
+          <div class="file-drop" onclick="showToast('📎 Selecione um arquivo')">
+            <span>📎</span>
+            Arraste ou clique para anexar<br>
+            <span style="font-size:.7rem;color:var(--light);">JPG, PNG, PDF até 10MB</span>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-block" onclick="submitTicket()">Enviar chamado 🚀</button>
+
+        <div style="text-align:center;margin-top:.9rem;font-size:.75rem;color:var(--light);">
+          Tempo médio de resposta: <strong style="color:var(--p600);">~2–4 horas</strong>
+        </div>
+      </div>
+
+      <!-- SLA INFO -->
+      <div class="ticket-card fade-up d3" style="margin-top:1rem;padding:1.2rem;">
+        <h3 style="font-size:1rem;margin-bottom:.8rem;">⏱️ Nossos SLAs</h3>
+        <div style="display:flex;flex-direction:column;gap:.6rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:.82rem;">
+            <span style="color:var(--muted);">💬 Chat ao vivo</span>
+            <span style="font-weight:800;color:var(--success);">~2 min</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:.82rem;">
+            <span style="color:var(--muted);">📱 WhatsApp</span>
+            <span style="font-weight:800;color:var(--success);">&lt; 1 hora</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:.82rem;">
+            <span style="color:var(--muted);">📧 E-mail / Ticket</span>
+            <span style="font-weight:800;color:var(--warn);">2–4 horas</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:.82rem;">
+            <span style="color:var(--muted);">📞 Telefone</span>
+            <span style="font-weight:800;color:var(--p600);">Seg–Sex 8h–20h</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT CHANNELS -->
+  <div style="margin-top:1rem;">
+    <div class="section-head fade-up">
+      <h2>Canais de atendimento</h2>
+    </div>
+    <div class="channels-grid">
+      <div class="channel-card fade-up d1" onclick="showToast('📱 Abrindo WhatsApp...')">
+        <div class="ch-icon-wrap ch-wa">💬</div>
+        <div class="ch-info">
+          <h4>WhatsApp</h4>
+          <p>(11) 99999-0000<br>Atendimento rápido e descomplicado</p>
+          <div class="ch-time">Online agora</div>
+        </div>
+      </div>
+      <div class="channel-card fade-up d2" onclick="showToast('📧 Abrindo e-mail...')">
+        <div class="ch-icon-wrap ch-email">📧</div>
+        <div class="ch-info">
+          <h4>E-mail</h4>
+          <p>suporte@petplanet.com.br<br>Resposta em até 4 horas úteis</p>
+          <div class="ch-time" style="color:var(--warn);"><span style="background:var(--warn);"></span>Seg–Sex 8h–20h</div>
+        </div>
+      </div>
+      <div class="channel-card fade-up d3" onclick="showToast('📞 Ligando...')">
+        <div class="ch-icon-wrap ch-phone">📞</div>
+        <div class="ch-info">
+          <h4>Telefone</h4>
+          <p>0800 999 0000 · Gratuito<br>Central de atendimento humano</p>
+          <div class="ch-time" style="color:var(--warn);">Seg–Sex 8h–20h</div>
+        </div>
+      </div>
+      <div class="channel-card fade-up d4" onclick="scrollToChat()">
+        <div class="ch-icon-wrap ch-chat">🤖</div>
+        <div class="ch-info">
+          <h4>Chat ao vivo</h4>
+          <p>Atendimento imediato com nossa equipe de suporte</p>
+          <div class="ch-time">Online agora</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /suporte-body -->
+
+<!-- ══ CHAT FAB ══ -->
+<button class="chat-fab" id="chat-fab" onclick="toggleChat()">
+  💬
+  <div class="notif-dot"></div>
+</button>
+
+<!-- ══ CHAT BOX ══ -->
+<div class="chat-box" id="chat-box">
+  <div class="chat-header">
+    <div class="agent-avatar">🐾</div>
+    <div class="agent-info">
+      <div class="an">Pet Planet Suporte</div>
+      <div class="as"><span class="online-dot"></span> Online agora · tempo médio 2 min</div>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+
+  <div class="chat-msgs" id="chat-msgs">
+    <div class="msg bot">
+      <div class="msg-bubble">Olá! 🐾 Sou o assistente da Pet Planet. Como posso te ajudar hoje?</div>
+      <div class="msg-time">agora</div>
+    </div>
+    <div class="msg bot">
+      <div class="msg-bubble">Escolha uma opção abaixo ou me conte o que aconteceu! 👇</div>
+      <div class="msg-time">agora</div>
+    </div>
+  </div>
+
+  <div class="chat-quick" id="chat-quick">
+    <button class="cq-btn" onclick="quickReply('📦 Rastrear meu pedido')">📦 Rastrear pedido</button>
+    <button class="cq-btn" onclick="quickReply('⭐ Dúvida sobre meu plano')">⭐ Meu plano</button>
+    <button class="cq-btn" onclick="quickReply('↩️ Quero devolver um produto')">↩️ Devolução</button>
+    <button class="cq-btn" onclick="quickReply('🧑‍💼 Falar com atendente humano')">🧑‍💼 Atendente</button>
+  </div>
+
+  <div class="chat-input-row">
+    <input class="chat-input" id="chat-input" type="text" placeholder="Digite sua mensagem..." onkeydown="if(event.key==='Enter')sendMsg()">
+    <button class="chat-send" onclick="sendMsg()">➤</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><span id="toast-msg"></span></div>
+
+<script src="../js/support.js"></script>
+</body>
+</html>
